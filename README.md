@@ -42,15 +42,17 @@ The current repository structure and descriptions are as follows:
 
 ```text
 TopoKD/
-├── models/ # Model architecture definitions
-│   ├── DLinkNet/ # Base network and core model directory
-│   ├── resnet.py # Feature extraction backbone
-│   ├── encoder_decoder.py # Encoder-decoder structure definitions
-│   ├── TopoKD.py # Complete TopoKD model (module details will be fully released upon acceptance)
-│   └── TopoKD_inference.py # TopoKD structure specifically for inference
-├── test_data/ # Sample cross-domain images for reviewers to test
-├── checkpoints/ # Directory for pre-trained weights
-├── inference.py # Script for model inference and mask generation
+├── Base/     # Base classes for models and utilities
+│   ├── base_model.py     # Base model with parameter logging and summary tools
+├── models/     # Model architecture
+│   ├── DLinkNet/     # Base network and core model directory
+│   ├── resnet.py     # Feature extraction backbone
+│   ├── encoder_decoder.py     # Encoder-decoder structure definitions
+│   ├── TopoKD.py     # Complete TopoKD model (module details will be fully released upon acceptance)
+│   └── TopoKD_inference.py     # TopoKD structure specifically for inference
+├── test_data/     # Sample images s to test
+├── checkpoints/     # Directory for pre-trained weights
+├── inference.py     # Script for model inference
 ├── requirements.yml # Conda environment configuration
-└── README.md # This readme file
+└── README.md     # This readme file
 ```
