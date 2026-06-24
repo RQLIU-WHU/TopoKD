@@ -1,0 +1,122 @@
+{
+    "name": "TopoKD",
+    "experim_name": "Deep_to_Massa_0.2_labeled_DLinkNet",
+    "n_labeled_examples": 1989,
+    "ramp_up": 20,
+    "unsupervised_w": 1.5,
+    "ignore_index": 255,
+    "lr_scheduler": "Poly",
+    "use_weak_lables": false,
+
+    "model": {
+        "static_teacher": {
+            "resnet": 101,
+            "backbone_filters": [
+                256,
+                512,
+                1024,
+                2048
+            ]
+        },
+        "dynamic_teacher": {
+            "resnet": 101,
+            "backbone_filters": [
+                256,
+                512,
+                1024,
+                2048
+            ]
+        },
+        "student": {
+            "resnet": 101,
+            "backbone_filters": [
+                256,
+                512,
+                1024,
+                2048
+            ]
+        },
+        "supervised": false,
+        "semi": true,
+        "sup_loss": "CE_dice",
+        "un_loss": "semi_ce",
+        "warm_up_epoch": 0
+    },
+
+
+    "optimizer": {
+        "type": "SGD",
+        "args":{
+            "lr": 1e-2,
+            "weight_decay": 1e-4,
+            "momentum": 0.9
+        }
+    },
+
+
+    "train_source_supervised": {
+        "data_dir": "/",
+        "batch_size": 16,
+        "crop_size": 512,
+        "shuffle": true,
+        "base_size": 512,
+        "scale": true,
+        "augment": true,
+        "flip": true,
+        "rotate": false,
+        "split": "train_source_supervised",
+        "num_workers": 8
+    },
+
+    
+    "train_target_supervised": {
+        "data_dir": "/",
+        "batch_size": 16,
+        "crop_size": 512,
+        "shuffle": true,
+        "base_size": 512,
+        "scale": true,
+        "augment": true,
+        "flip": true,
+        "rotate": false,
+        "split": "train_target_supervised",
+        "num_workers": 8
+    },
+
+        
+    "train_target_unsupervised": {
+        "data_dir": "/",
+        "batch_size": 16,
+        "crop_size": 512,
+        "shuffle": true,
+        "base_size": 512,
+        "scale": true,
+        "augment": true,
+        "flip": true,
+        "rotate": false,
+        "split": "train_target_unsupervised",
+        "num_workers": 8
+    },
+
+
+    "val_loader": {
+        "data_dir": "/",
+        "batch_size": 16,
+        "val": true,
+        "split": "val",
+        "shuffle": false,
+        "num_workers": 4
+    },
+
+    "trainer": {
+        "epochs": 200,
+        "save_dir": "saved/",
+        "save_period": 1,
+        "log_dir": "saved/",
+        "log_per_iter": 20,
+        "val": true,
+        "val_per_epochs": 5,
+        "gamma": 0.5,
+        "sharp_temp": 0.5
+    }
+}
