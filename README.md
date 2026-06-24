@@ -16,15 +16,12 @@ conda env create -f requirements.yml
 conda activate TopoKD
 ```
 
-
 ## 📦 Pre-trained Model
 
 Please download the pre-trained model weights via the Baidu Netdisk link below and place them in the `checkpoints/` directory:
 
 * **Link:** [Baidu Netdisk](https://pan.baidu.com/s/1dzfLjzg2EDCj91vOnZRuwQ?pwd=w64x)
 * **Access Code:** `w64x`
-
-
 
 ## 🚀 Run Inference
 
@@ -39,19 +36,21 @@ python inference.py \
 ```
 
 
-## 📂 Repository Structure
+## 📁 Repository Structure
 
 The current repository structure and descriptions are as follows:
 
+```text
 TopoKD/
-├── models/                     # Model architecture definitions
-│   └── DLinkNet/               # Base network and core model directory
-│       ├── resnet.py           # Feature extraction backbone
-│       ├── encoder_decoder.py  # Encoder-decoder structure definitions
-│       ├── TopoKD.py           # Complete TopoKD model (module details will be fully released upon acceptance)
-│       └── TopoKD_inference.py # TopoKD structure specifically for inference
-├──test_data/                # Sample cross-domain images for reviewers to test
-├── checkpoints/                    # Directory for pre-trained weights
-├── inference.py                # Script for model inference and mask generation
-├── requirements.yml            # Conda environment configuration
-└── README.md                   # This readme file
+├── models/ # Model architecture definitions
+│   ├── DLinkNet/ # Base network and core model directory
+│   ├── resnet.py # Feature extraction backbone
+│   ├── encoder_decoder.py # Encoder-decoder structure definitions
+│   ├── TopoKD.py # Complete TopoKD model (module details will be fully released upon acceptance)
+│   └── TopoKD_inference.py # TopoKD structure specifically for inference
+├── test_data/ # Sample cross-domain images for reviewers to test
+├── checkpoints/ # Directory for pre-trained weights
+├── inference.py # Script for model inference and mask generation
+├── requirements.yml # Conda environment configuration
+└── README.md # This readme file
+```
